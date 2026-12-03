@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studiolo</title>
+  </head>
+  <body class="sag-acik sol-kapali">
+    <div id="oyun">
+      <p id="durum"><span class="durum-donen"></span>Ofis hazırlanıyor…</p>
+    </div>
+
+    <header id="baslik" data-tauri-drag-region>
+      <div class="baslik-sol" data-tauri-drag-region>
+        <img class="pencere-simge" src="/pencere-simge.png" alt="" width="22" height="22" draggable="false" data-tauri-drag-region />
+        <span class="pencere-ad" data-tauri-drag-region>Studiolo</span>
+        <button id="sol-ac" class="hap repo-secici" type="button" title="Repository'ler (Ctrl+B)" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1.8 4.2c0-.8.6-1.4 1.4-1.4h3l1.4 1.6h5.2c.8 0 1.4.6 1.4 1.4v6c0 .8-.6 1.4-1.4 1.4H3.2c-.8 0-1.4-.6-1.4-1.4z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          </svg>
+          <span id="repo-ad">Repository seç</span>
+          <svg class="ok-asagi" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+            <path d="M2 3.8 5 6.6l3-2.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+      <div class="baslik-orta" data-tauri-drag-region></div>
+      <div class="baslik-sag">
+        <button id="editor-ac" class="hap ikon-dugme" type="button" title="Editör (Ctrl+E)" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5.2 4.2 2.4 8l2.8 3.8M10.8 4.2 13.6 8l-2.8 3.8M9 3.2 7 12.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>Editör</span>
+        </button>
+        <button id="sohbet-ac" class="hap ikon-dugme acik" type="button" title="Sohbet (Ctrl+L)" aria-pressed="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5c0 1-.8 1.7-1.7 1.7H7l-3 2.6v-2.6h0c-.9 0-1.5-.8-1.5-1.7z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+          </svg>
+          <span>Sohbet</span>
+        </button>
+        <div class="pencere-kontroller">
+          <button id="pencere-kucult" type="button" title="Simge durumuna küçült">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M1 5.5h8" stroke="currentColor" stroke-width="1" />
+            </svg>
+          </button>
+          <button id="pencere-buyut" type="button" title="Büyüt">
+            <svg class="kare" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <rect x="1.5" y="1.5" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1" />
+            </svg>
+            <svg class="geri" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M3.2 2.2h4.6V6" fill="none" stroke="currentColor" stroke-width="1" />
+              <rect x="1.5" y="3.5" width="5" height="5" fill="none" stroke="currentColor" stroke-width="1" />
+            </svg>
+          </button>
+          <button id="pencere-kapat" type="button" title="Kapat">
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 2l6 6M8 2L2 8" stroke="currentColor" stroke-width="1" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div id="kamera-dugmeler" class="cam-panel" role="toolbar" aria-label="Kamera">
+      <button type="button" data-kamera="yakin" title="Yakınlaştır (+)">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <button type="button" data-kamera="uzak" title="Uzaklaştır (−)">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+      </button>
+      <button type="button" data-kamera="sigdir" title="Tüm ofisi göster (0)">
+        <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+          <path d="M2 5V2h3M9 2h3v3M12 9v3H9M5 12H2V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="dok" class="cam-panel" aria-label="Ekip"></nav>
+
+    <div id="cekmece-perde"></div>
+    <aside id="sol" class="cam-panel" aria-label="Repository'ler">
+      <header class="panel-bas">
+        <div>
+          <strong>Repository'ler</strong>
+          <span>Ekibin çalışacağı projeyi seç</span>
+        </div>
+      </header>
+      <div id="workspace">
+        <button id="workspace-ac" class="ana-dugme" type="button">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M2.5 7h9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg>
+          Workspace aç
+        </button>
+        <div id="workspace-menu" class="acilir" hidden>
+          <button type="button" data-is="yeni">
+            <strong>Yeni klasör</strong>
+            <span>Boş bir proje oluştur</span>
+          </button>
+          <button type="button" data-is="ac">
+            <strong>Klasör aç</strong>
+            <span>Bilgisayardaki bir klasörü ekle</span>
+          </button>
+          <button type="button" data-is="ssh">
+            <strong>SSH ile bağlan</strong>
+            <span>Uzak sunucudaki klasör</span>
+          </button>
+        </div>
+        <form id="yeni-form" class="mini-form" hidden>
+          <input id="yeni-ad" type="text" maxlength="80" placeholder="Klasör adı" />
+          <button id="yeni-konum" type="button">Konum seç</button>
+          <p id="yeni-ust"></p>
+          <button type="submit" class="ana-dugme">Oluştur</button>
+        </form>
+        <form id="ssh-form" class="mini-form" hidden>
+          <input id="ssh-kullanici" type="text" autocomplete="off" placeholder="kullanıcı" />
+          <input id="ssh-adres" type="text" autocomplete="off" placeholder="adres" />
+          <input id="ssh-port" type="text" inputmode="numeric" value="22" placeholder="22" />
+          <input id="ssh-uzak" type="text" autocomplete="off" placeholder="uzak klasör, isteğe bağlı" />
+          <button type="submit" class="ana-dugme">Bağlan</button>
+        </form>
+      </div>
+      <ul id="proje-liste"></ul>
+      <p id="sol-durum"></p>
+    </aside>
+
+    <aside id="kart" class="cam-panel" aria-label="Sohbet">
+      <div id="kart-tutamak" title="Genişliği ayarla"></div>
+      <header class="panel-bas sohbet-bas">
+        <img id="kart-portre" alt="" width="40" height="40" />
+        <div>
+          <strong id="kart-ad">Kerem Aydın</strong>
+          <span id="kart-rol">Genel Müdür</span>
+        </div>
+        <button id="urun-goster" class="urun-dugme" type="button" title="Ürünün son halini ayrı pencerede aç">
+          <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4" /><path d="M5.5 14h5M8 11.5V14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+          Ürünü göster
+        </button>
+        <button id="kart-kapat" class="kapat-dugme" type="button" title="Sohbeti kapat (Esc)">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </button>
+      </header>
+      <div id="kart-konusma">
+        <div id="konusma-liste"></div>
+        <form id="konusma-form">
+          <div id="gorsel-onizleme"></div>
+          <textarea id="konusma-yazi" rows="1" placeholder="Müdüre yaz…"></textarea>
+          <div class="yazici-alt">
+            <div class="mod">
+              <button id="model-ac" type="button" aria-haspopup="listbox" aria-expanded="false">Sonnet 5.5</button>
+              <div id="model-menu" class="acilir" hidden></div>
+            </div>
+            <div class="mod">
+              <button id="mod-ac" type="button" aria-haspopup="listbox" aria-expanded="false">Agent</button>
+              <div id="mod-menu" class="acilir" hidden>
+                <button type="button" data-mod="agent">
+                  <strong>Agent</strong>
+                  <span>Belirsizse önce planlar, sonra işe döner</span>
+                </button>
+                <button type="button" data-mod="plan">
+                  <strong>Plan</strong>
+                  <span>Sorular sorar, sonra plan yazar</span>
+                </button>
+              </div>
+            </div>
+            <button id="gorsel-ekle" type="button" title="Görsel ekle">
+              <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <rect x="1.5" y="2.5" width="13" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="5.5" cy="6" r="1.1" fill="currentColor" />
+                <path d="M2.8 12l3-3 2 1.8 2-2.3 3.4 3.5" fill="none" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+            </button>
+            <button id="konusma-gonder" type="submit" title="Gönder">
+              <svg class="gonder-ok" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <path d="M7 11V3M3.5 6.5 7 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <svg class="dur-kare" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" fill="currentColor" />
+              </svg>
+            </button>
+          </div>
+          <p id="yazici-durum"></p>
+        </form>
+      </div>
+    </aside>
+
+    <aside id="kisi-pencere" class="cam-panel" hidden aria-label="Kişi kartı">
+      <header class="kisi-bas">
+        <img id="kisi-portre" alt="" width="56" height="56" />
+        <div>
+          <strong id="kisi-ad"></strong>
+          <span id="kisi-rol"></span>
+          <span id="kisi-ekip" class="ekip-rozet"></span>
+        </div>
+        <button id="kisi-kapat" class="kapat-dugme" type="button" title="Kapat">
+          <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+        </button>
+      </header>
+      <p id="kisi-durum" class="kisi-durum"></p>
+      <div class="kisi-eylemler">
+        <button id="kisi-yaz" class="ana-dugme" type="button">Müdüre sor</button>
+        <button id="kisi-odakla" type="button">Takip et</button>
+      </div>
+      <h4 class="kisi-baslik">Son işler</h4>
+      <div id="kisi-liste"></div>
+    </aside>
+
+    <section id="editor" hidden>
+      <header class="panel-bas editor-bas">
+        <strong id="editor-yol">Dosya seç</strong>
+        <div class="editor-dugmeler">
+          <button id="editor-kaydet" type="button" disabled>Kaydet</button>
+          <button id="editor-kapat" class="kapat-dugme" type="button" title="Editörü kapat">
+            <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+      </header>
+      <div id="editor-govde">
+        <div id="editor-agac"></div>
+        <div id="editor-metin"></div>
+      </div>
+      <p id="editor-durum"></p>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

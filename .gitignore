@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+src-tauri/target
+src-tauri/gen
+sirket/sunucu.json
+
+# Çalışma sırasında üretilen yerel veriler (konuşmalar, oturumlar, yerel proje yolları)
+sirket/sohbetler/
+sirket/calisanlar/
+sirket/proje.json
+*.log
+
+# Local secrets and per-machine project state
+.env*
+sirket/srs.*
+sirket/model.json

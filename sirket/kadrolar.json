@@ -1,0 +1,146 @@
+[
+  {
+    "id": "genel-mudur",
+    "ad": "Kerem Aydın",
+    "rol": "Genel Müdür",
+    "ekip": "yonetim",
+    "masa": { "x": 3, "y": 3 },
+    "gorunum": "Kısa koyu saç, antrasit ceket",
+    "cizim": {
+      "ten": "#e0b394",
+      "sac": "#2b2118",
+      "sacTipi": "kisa",
+      "ust": "#3d4450",
+      "alt": "#2a3038",
+      "aksesuar": "yok",
+      "boy": 1,
+      "govde": 10
+    }
+  },
+  {
+    "id": "urun-lideri",
+    "ad": "Selin Koç",
+    "rol": "Ürün Lideri",
+    "ekip": "urun",
+    "masa": { "x": 16, "y": 3 },
+    "gorunum": "Toplanmış saç, sıcak kırmızı üst",
+    "cizim": {
+      "ten": "#f0c2a0",
+      "sac": "#6b3318",
+      "sacTipi": "atkuyruk",
+      "ust": "#c44b45",
+      "alt": "#5c3030",
+      "aksesuar": "yok",
+      "boy": 1,
+      "govde": 8
+    }
+  },
+  {
+    "id": "deneyim-tasarimcisi",
+    "ad": "Deniz Arslan",
+    "rol": "Deneyim Tasarımcısı",
+    "ekip": "urun",
+    "masa": { "x": 20, "y": 3 },
+    "gorunum": "Kıvırcık saç, teal üst",
+    "cizim": {
+      "ten": "#c98a62",
+      "sac": "#1a1a1a",
+      "sacTipi": "kivircik",
+      "ust": "#2f8f8a",
+      "alt": "#244846",
+      "aksesuar": "yok",
+      "boy": 1,
+      "govde": 8
+    }
+  },
+  {
+    "id": "gelistirme-lideri",
+    "ad": "Emre Şahin",
+    "rol": "Geliştirme Lideri",
+    "ekip": "gelistirme",
+    "masa": { "x": 2, "y": 12 },
+    "gorunum": "Gözlük, lacivert ceket",
+    "cizim": {
+      "ten": "#e8c4a4",
+      "sac": "#3a2a22",
+      "sacTipi": "kisa",
+      "ust": "#243056",
+      "alt": "#1c2438",
+      "aksesuar": "gozluk",
+      "boy": 1,
+      "govde": 9
+    }
+  },
+  {
+    "id": "istemci-gelistirici",
+    "ad": "Elif Yılmaz",
+    "rol": "İstemci Geliştirici",
+    "ekip": "gelistirme",
+    "masa": { "x": 5, "y": 12 },
+    "gorunum": "Küt saç, amber üst",
+    "cizim": {
+      "ten": "#f2c8a8",
+      "sac": "#4a3428",
+      "sacTipi": "bob",
+      "ust": "#e09a45",
+      "alt": "#6a4a2c",
+      "aksesuar": "yok",
+      "boy": 0.96,
+      "govde": 8
+    }
+  },
+  {
+    "id": "sunucu-gelistirici",
+    "ad": "Mert Demir",
+    "rol": "Sunucu Geliştirici",
+    "ekip": "gelistirme",
+    "masa": { "x": 8, "y": 12 },
+    "gorunum": "Uzun boy, yeşil gömlek",
+    "cizim": {
+      "ten": "#d7a57c",
+      "sac": "#1c1c1c",
+      "sacTipi": "kisa",
+      "ust": "#3d7a45",
+      "alt": "#2c3a30",
+      "aksesuar": "yok",
+      "boy": 1.12,
+      "govde": 8
+    }
+  },
+  {
+    "id": "kalite-lideri",
+    "ad": "Aylin Çetin",
+    "rol": "Kalite Lideri",
+    "ekip": "kalite",
+    "masa": { "x": 15, "y": 12 },
+    "gorunum": "Topuz, mor üst",
+    "cizim": {
+      "ten": "#efc3a4",
+      "sac": "#2a1814",
+      "sacTipi": "topuz",
+      "ust": "#7a4e8a",
+      "alt": "#3a2844",
+      "aksesuar": "yok",
+      "boy": 1,
+      "govde": 8
+    }
+  },
+  {
+    "id": "test-uzmani",
+    "ad": "Burak Kaya",
+    "rol": "Test Uzmanı",
+    "ekip": "kalite",
+    "masa": { "x": 19, "y": 12 },
+    "gorunum": "Kasket, zeytin üst",
+    "cizim": {
+      "ten": "#c68658",
+      "sac": "#24180f",
+      "sacTipi": "kasket",
+      "ust": "#6d7340",
+      "alt": "#3e4128",
+      "aksesuar": "kasket",
+      "boy": 1,
+      "govde": 9
+    }
+  }
+]
